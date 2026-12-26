@@ -1,0 +1,7 @@
+* text=auto
+*.ino -text
+*.pdf binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.gif binary

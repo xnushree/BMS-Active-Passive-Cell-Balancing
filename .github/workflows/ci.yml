@@ -1,0 +1,22 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host tests
+        run: g++ -std=gnu++17 -Itests tests/test_firmware.cpp -o fw_test && ./fw_test
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:mega
+          sketch-paths: firmware/bms_combined_realcells
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python analysis/extract_logs.py && git diff --exit-code --ignore-space-at-eol data/
+      - run: python analysis/verify_results.py
