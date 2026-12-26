@@ -105,7 +105,7 @@ firmware/     Arduino sketch, as submitted (unmodified)
 tests/        Host tests with Arduino and ADS1115 stand-ins
 analysis/     Log extraction, verification, model, animations
 data/         Raw REST rows and paper tables as CSV
-docs/         Audit, hardware, images, original paper, slides and log
+docs/         Audit, hardware, images, and raw log
 ```
 
 ## Team
