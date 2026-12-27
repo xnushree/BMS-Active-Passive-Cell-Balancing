@@ -1,6 +1,6 @@
 # Hardware
 
-Taken from the paper and firmware. Verify against your build before powering it.
+Parts and wiring from the project paper and firmware. Check them against your own build before powering it.
 
 | Part | Role / value |
 |---|---|
@@ -26,18 +26,6 @@ Taken from the paper and firmware. Verify against your build before powering it.
 | D30 / D31 | K9 / K10: capacitor 3–4 |
 
 ADS1115 A0–A3 read cumulative nodes B1–B4 through the dividers. Relay modules are active-LOW. All grounds tie to B0, the negative terminal of cell 1.
-
-## Controller settings
-
-| Setting | Value |
-|---|---|
-| Passive RUN / REST | 10 s / 5 s |
-| Active RUN / REST | 30 s / 5 s in this sketch (see audit #5) |
-| Start / stop | above 15 mV / at or below 10 mV |
-| Active pair refused above | 700 mV |
-| OV / UV fault | 4.50 / 2.80 V, three consecutive rows |
-| No balancing below | 3.30 V |
-| Temperature warning | 55 °C (no temperature fault) |
 
 ## Before connecting cells
 Check polarity and every node with a meter, test relay sequencing with the cells disconnected, fuse the pack, and do not charge during balancing trials.

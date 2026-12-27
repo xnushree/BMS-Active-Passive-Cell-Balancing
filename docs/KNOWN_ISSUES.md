@@ -1,6 +1,6 @@
-# Engineering audit
+# Known issues
 
-Comparison of the firmware, paper, slides and log. "Verified" means checked by code reading, host test or script. "Analysis" means derived from the circuit and still needs a measurement. The firmware has **not** been modified.
+What still needs work, found by comparing the firmware with the project paper, presentation and logs. "Verified" means confirmed by reading the code, running a test or running a script. "Analysis" means worked out from the circuit and still to be measured. The firmware has not been modified.
 
 ## Critical
 
@@ -31,8 +31,8 @@ Each 43 kΩ divider draws from all cells below its node. At the logged voltages 
 | 4 | Bleed resistor: paper says 100 Ω, firmware header says 120 Ω / 1 W. At 120 Ω the current is about 34 mA (not 40) and the estimated energy about 53 J (not 63). Measure the fitted part. | Verified mismatch |
 | 5 | Active RUN is stated as 30 s. Gaps in the log and the shuttle counter indicate roughly 2–7 s. A 30 s build would not produce this log. | Verified |
 | 6 | "About 61 s of RUN time" matches 291 shuttles since power-up. Between t = 22 and 116 s there were 257, about 53 s. | Verified |
-| 7 | The paper says 10 WARN rows fall at the end of RUN phases. This sketch cannot raise a jump warning on a RUN row. The RUN rows were not supplied. | Verified in code |
-| 8 | Table III rows t = 12–87 and Table IV row t = 22 are not in the supplied log. The log has no temperature columns, so temperatures and RUN-phase ΔV ranges cannot be checked. | Unverifiable |
+| 7 | The paper says 10 WARN rows fall at the end of RUN phases. This sketch cannot raise a jump warning on a RUN row. The RUN rows are not in the log. | Verified in code |
+| 8 | Table III rows t = 12–87 and Table IV row t = 22 are not in the log. The log has no temperature columns, so temperatures and RUN-phase ΔV ranges cannot be checked. | Unverifiable |
 | 9 | Cells 1 and 2 changed by 2 mV or less while selected for bleeding, but cell 4 fell 19 mV. The paper notes this without explaining it. Measure each bleed current. | Unexplained |
 
 All table rows that do overlap the log match it exactly.
@@ -47,16 +47,16 @@ All table rows that do overlap the log match it exactly.
 - UV, OV and jump checks use loaded readings during RUN, except the jump check, which is rested only.
 - Active mode switches mechanical relays about five times per second per capacitor. Check the rated electrical life.
 
-## Slides
+## Presentation (not in this repository)
 
 - Some team identifiers on slide 1 do not match the paper.
-- The slides plan a no-balancing baseline, repeat trials and calibration error analysis. None of these data were supplied.
-- The ΔV-versus-time chart on slide 7 is an illustration of expected behaviour, not a measurement.
-- An LCD appears in the slide 5 diagram. The firmware has no LCD support.
+- A no-balancing baseline, repeat trials and calibration error analysis are planned, but there is no data for them yet.
+- The ΔV-versus-time chart on slide 7 shows expected behaviour, not a measurement.
+- An LCD appears in the slide 5 diagram, but the firmware does not support one.
 
-## A second sketch
+## Note on the emulator sketch
 
-A different "capacitor emulator" sketch (direct A0–A3 analog reads, 10 kΩ bleed, 12 mV threshold) was also seen in the material provided, but not as a separate file, so it is not included. It must **never** be used on a real 4S pack without dividers: node voltages near 16 V would exceed the Mega's input limit.
+An earlier capacitor-emulator sketch reads A0–A3 directly and is not included here. It must **never** be used on a real 4S pack without dividers, because node voltages near 16 V exceed the Mega's input limit.
 
 ## Suggested order of work
 1. Fix the switching topology and verify it on a scope.

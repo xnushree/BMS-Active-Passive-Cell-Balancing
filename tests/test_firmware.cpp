@@ -1,5 +1,5 @@
 // Host tests: compile the unmodified sketch against the stubs and check its behaviour.
-// Tests named KNOWN_ISSUE_* pass while a documented defect (docs/AUDIT.md) is still present.
+// Tests named KNOWN_ISSUE_* pass while a documented defect (docs/KNOWN_ISSUES.md) is still present.
 #include "Arduino.h"
 #include "Wire.h"
 #include "../firmware/bms_combined_realcells/bms_combined_realcells.ino"
