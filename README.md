@@ -42,6 +42,11 @@ Balancing runs in short bursts with a rest in between. Decisions are made from t
 </p>
 <p align="center"><em>Bench prototype: Arduino Mega 2560, relay modules and breadboards.</em></p>
 
+<p align="center">
+  <img src="docs/media/hardware_setup_1.jpg" width="100%" alt="Bench prototype: Arduino Mega 2560, relay modules and two breadboards">
+</p>
+<p align="center"><em>Bench prototype: Arduino Mega 2560, relay modules and breadboards.</em></p>
+
 Full parts list and pin map: [Hardware guide](docs/HARDWARE.md).
 
 ## Results
