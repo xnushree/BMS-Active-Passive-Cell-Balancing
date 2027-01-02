@@ -36,14 +36,13 @@ flowchart LR
 Balancing runs in short bursts with a rest in between. Decisions are made from the rested voltages, because readings taken while balancing are distorted by the load.
 
 ## Hardware
+<p align="center">
+  <img src="docs/media/hardware_setup_1.png" width="100%" alt="Bench prototype: Arduino Mega 2560, relay modules and two breadboards">
+</p>
+<p align="center"><em>Bench prototype: Initial assembly with the 4-cell battery pack and temperature sensors.</em></p>
 
 <p align="center">
   <img src="docs/media/hardware_setup.jpg" width="100%" alt="Bench prototype: Arduino Mega 2560, relay modules and two breadboards">
-</p>
-<p align="center"><em>Bench prototype: Arduino Mega 2560, relay modules and breadboards.</em></p>
-
-<p align="center">
-  <img src="docs/media/hardware_setup_1.png" width="100%" alt="Bench prototype: Arduino Mega 2560, relay modules and two breadboards">
 </p>
 <p align="center"><em>Bench prototype: Arduino Mega 2560, relay modules and breadboards.</em></p>
 
